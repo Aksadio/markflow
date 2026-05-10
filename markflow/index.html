@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MarkFlow — AI Markdown Notes</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=JetBrains+Mono:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <span class="logo-mark">M</span>
+        <span class="logo-text">MarkFlow</span>
+      </div>
+      <button class="new-note-btn" id="newNoteBtn" title="New Note">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+    </div>
+
+    <div class="search-wrap">
+      <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" class="search-input" id="searchInput" placeholder="Search notes…" />
+    </div>
+
+    <nav class="notes-list" id="notesList"></nav>
+
+    <div class="sidebar-footer">
+      <span id="noteCount">0 notes</span>
+    </div>
+  </aside>
+
+  <!-- Main Editor -->
+  <main class="main">
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <input type="text" class="title-input" id="titleInput" placeholder="Note title…" />
+      </div>
+      <div class="toolbar-right">
+        <button class="tb-btn" id="togglePreviewBtn" title="Toggle Preview">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          Preview
+        </button>
+        <button class="tb-btn ai-btn" id="summarizeBtn" title="AI Summary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          AI Summary
+        </button>
+        <button class="tb-btn delete-btn" id="deleteNoteBtn" title="Delete Note">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="editor-area" id="editorArea">
+      <textarea class="editor" id="editor" placeholder="Start writing in Markdown…&#10;&#10;# Heading&#10;**bold**, *italic*, `code`&#10;- lists, [links](url)"></textarea>
+      <div class="preview hidden" id="preview"></div>
+    </div>
+
+    <!-- AI Panel -->
+    <div class="ai-panel hidden" id="aiPanel">
+      <div class="ai-panel-header">
+        <span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          AI Summary
+        </span>
+        <button class="close-ai" id="closeAiBtn">✕</button>
+      </div>
+      <div class="ai-content" id="aiContent">
+        <div class="ai-loading hidden" id="aiLoading">
+          <div class="dot-pulse"><div></div><div></div><div></div></div>
+          <span>Summarizing your note…</span>
+        </div>
+        <div id="aiText"></div>
+      </div>
+    </div>
+
+    <!-- Empty state -->
+    <div class="empty-state" id="emptyState">
+      <div class="empty-icon">✦</div>
+      <h2>No note selected</h2>
+      <p>Pick a note from the sidebar or create a new one.</p>
+      <button class="new-note-btn-lg" id="newNoteBtnLg">+ New Note</button>
+    </div>
+  </main>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- API Key Modal -->
+  <div class="modal-overlay hidden" id="apiModal">
+    <div class="modal">
+      <h2>Enter Anthropic API Key</h2>
+      <p>Required to use AI summaries. Your key is stored only in your browser.</p>
+      <input type="password" class="api-key-input" id="apiKeyInput" placeholder="sk-ant-…" />
+      <div class="modal-actions">
+        <button class="modal-cancel" id="modalCancel">Cancel</button>
+        <button class="modal-save" id="modalSave">Save Key</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/marked.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

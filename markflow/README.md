@@ -2,8 +2,6 @@
 
 > A minimal, AI-powered Markdown notes app — built with vanilla HTML, CSS, and JavaScript.
 
-![MarkFlow screenshot](https://via.placeholder.com/800x450/0e0e0f/c8a96e?text=MarkFlow+%E2%9C%A6)
-
 ## Features
 
 - 📝 **Full Markdown support** — headings, bold, italic, code, tables, blockquotes, and more
@@ -77,10 +75,3 @@ markflow/
 - Your Anthropic API key is stored **only in your browser** and never sent anywhere except directly to Anthropic's API
 - No tracking, no server, no backend
 
-## License
-
-MIT — do whatever you want with it.
-
----
-
-Made with ✦ using HTML, CSS, JS, and Claude.
